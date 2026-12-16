@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D18 A New Day Research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f3ef;
+    --surface:#ffffff;
+    --ink:#241f1d;
+    --ink-soft:#7a6f68;
+    --line:#e8ddd4;
+    --accent:#7d2e3b;
+    --accent-soft:#f3e1e2;
+    --tops:#a8563f;      --tops-tint:#faece4;
+    --bottoms:#5b6b45;   --bottoms-tint:#eef1e4;
+    --dress:#5d4a80;     --dress-tint:#efe9f6;
+    --ref-badge:#8a7f76; --ref-badge-tint:#efeae4;
+    --shadow: 0 1px 2px rgba(40,25,20,0.06), 0 6px 20px -8px rgba(40,25,20,0.18);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#1b1714; --surface:#241f1c; --ink:#f1e9e2; --ink-soft:#b3a89f; --line:#3a322c;
+      --accent:#e08b98; --accent-soft:#3a2529;
+      --tops:#e0a58e; --tops-tint:#332420;
+      --bottoms:#a9bb90; --bottoms-tint:#26291f;
+      --dress:#b6a3dd; --dress-tint:#292239;
+      --ref-badge:#c2b7ac; --ref-badge-tint:#2c2620;
+      --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 8px 24px -10px rgba(0,0,0,0.6);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#1b1714; --surface:#241f1c; --ink:#f1e9e2; --ink-soft:#b3a89f; --line:#3a322c;
+    --accent:#e08b98; --accent-soft:#3a2529;
+    --tops:#e0a58e; --tops-tint:#332420;
+    --bottoms:#a9bb90; --bottoms-tint:#26291f;
+    --dress:#b6a3dd; --dress-tint:#292239;
+    --ref-badge:#c2b7ac; --ref-badge-tint:#2c2620;
+    --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 8px 24px -10px rgba(0,0,0,0.6);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:'Work Sans',-apple-system,'Malgun Gothic',sans-serif; -webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:'Fraunces',Georgia,serif; text-wrap:balance; margin:0;}
+  a{color:inherit;}
+  .topbar{position:sticky; top:0; z-index:50; display:flex; align-items:center; gap:20px; padding:14px 28px; background:var(--surface); border-bottom:1px solid var(--line); box-shadow:var(--shadow);}
+  .topbar .mark{font-family:'Fraunces',serif; font-weight:700; font-size:17px; display:flex; align-items:baseline; gap:6px;}
+  .topbar .mark small{font-family:'Work Sans',sans-serif; font-weight:500; font-size:11px; color:var(--ink-soft); letter-spacing:.04em;}
+  .topbar nav{display:flex; gap:4px; margin-left:auto; flex-wrap:wrap;}
+  .topbar nav a{font-size:13px; font-weight:600; padding:7px 14px; border-radius:100px; text-decoration:none; color:var(--ink-soft); transition:background .15s, color .15s;}
+  .topbar nav a:hover{background:var(--accent-soft); color:var(--accent);}
+  .topbar nav a:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+
+  .hero{max-width:1200px; margin:0 auto; padding:44px 28px 8px;}
+  .hero .eyebrow{font-size:12px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--accent); margin-bottom:10px;}
+  .hero h1{font-size:34px; font-weight:600; line-height:1.15;}
+  .hero p.sub{color:var(--ink-soft); font-size:15px; margin-top:10px; max-width:64ch; line-height:1.6;}
+
+  .stats{max-width:1200px; margin:26px auto 0; padding:0 28px; display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:14px; overflow:hidden;}
+  .stat{background:var(--surface); padding:16px 18px;}
+  .stat .n{font-family:'Fraunces',serif; font-size:26px; font-weight:600; font-variant-numeric:tabular-nums;}
+  .stat .l{font-size:11.5px; color:var(--ink-soft); margin-top:2px; letter-spacing:.02em;}
+
+  .note{max-width:1200px; margin:22px auto 0; padding:12px 18px; background:var(--accent-soft); border-radius:10px; font-size:13px; color:var(--ink); margin-left:28px; margin-right:28px;}
+  .note b{color:var(--accent);}
+
+  main{max-width:1200px; margin:0 auto; padding:36px 28px 80px;}
+
+  .section-head{display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; padding:14px 20px; border-radius:12px; margin:44px 0 20px;}
+  .section-head:first-child{margin-top:0;}
+  .section-head h2{font-size:22px; font-weight:600;}
+  .section-head .cnt{font-size:13px; font-weight:600; opacity:.8;}
+  .section-head .desc{font-size:12.5px; opacity:.75; width:100%;}
+  .sec-TOPS{background:var(--tops-tint); color:var(--tops);}
+  .sec-BOTTOMS{background:var(--bottoms-tint); color:var(--bottoms);}
+  .sec-DRESS{background:var(--dress-tint); color:var(--dress);}
+  .sec-TOPS h2, .sec-BOTTOMS h2, .sec-DRESS h2{color:var(--ink);}
+
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:16px;}
+  .card{background:var(--surface); border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow); overflow:hidden; display:flex; flex-direction:column;}
+  .card img{display:block; width:100%; height:auto; transition:opacity .15s ease;}
+  .card .imgwrap{position:relative; overflow:hidden; background:var(--bg);}
+  .card .imgwrap img.back{position:absolute; inset:0; opacity:0;}
+  .card .imgwrap:hover img.back{opacity:1;}
+  .card .imgwrap:hover img.front{opacity:0;}
+  .card .meta{padding:10px 12px 12px; display:flex; flex-direction:column; gap:5px;}
+  .card .pname{font-size:12.5px; font-weight:600; color:var(--ink); text-decoration:none; line-height:1.35;}
+  .card .pname:hover{color:var(--accent); text-decoration:underline;}
+  .card a img{cursor:pointer;}
+  .card .dpci-row{display:flex; align-items:center; justify-content:space-between; gap:6px;}
+  .card .dpci{font-family:'IBM Plex Mono',monospace; font-size:11.5px; font-weight:500; color:var(--ink);}
+  .badge{font-family:'IBM Plex Mono',monospace; font-size:9.5px; font-weight:600; padding:2px 7px; border-radius:100px; letter-spacing:.03em; white-space:nowrap;}
+  .badge.own{background:var(--accent-soft); color:var(--accent);}
+  .badge.ref{background:var(--ref-badge-tint); color:var(--ref-badge);}
+  .card{position:relative;}
+  .newribbon{position:absolute; top:8px; left:8px; z-index:2; background:#c0392b; color:#fff; font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:600; letter-spacing:.04em; padding:3px 8px; border-radius:100px; box-shadow:0 1px 3px rgba(0,0,0,.25);}
+  .filterbar{display:flex; gap:8px; align-items:center; margin:14px 0 0; flex-wrap:wrap;}
+  .filterbar button{font-family:'Work Sans',sans-serif; font-size:12.5px; font-weight:600; padding:7px 14px; border-radius:100px; border:1px solid var(--line); background:var(--surface); color:var(--ink-soft); cursor:pointer;}
+  .filterbar button.active{background:#c0392b; color:#fff; border-color:#c0392b;}
+  .card.is-hidden{display:none;}
+  .subfilter{display:flex; gap:6px; flex-wrap:wrap; align-items:center; padding:10px 20px 0;}
+  .subfilter .grp{display:flex; gap:4px; align-items:center; background:var(--surface); border:1px solid var(--line); border-radius:100px; padding:3px;}
+  .subfilter button{font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600; padding:5px 11px; border-radius:100px; border:none; background:transparent; color:var(--ink-soft); cursor:pointer;}
+  .subfilter button.active{background:var(--accent); color:#fff;}
+  .subfilter .sep{width:1px; height:16px; background:var(--line); margin:0 2px;}
+  .card .material{font-size:11px; color:var(--ink-soft); line-height:1.4;}
+  .card .price{font-family:'Fraunces',serif; font-size:14px; font-weight:600; color:var(--ink); font-variant-numeric:tabular-nums;}
+
+  .card .same{font-size:10.5px; line-height:1.35; color:var(--ink-soft); background:var(--bg); border:1px dashed var(--line); border-radius:6px; padding:3px 7px;}
+  .card[data-new="0"] .imgwrap, .card[data-new="0"] > a > img{opacity:.75;}
+  .card .price .sale{color:#c0392b;}
+  .card .price s{color:#222; font-size:12px; font-weight:400; margin-left:2px;}
+  footer{max-width:1200px; margin:0 auto; padding:20px 28px 60px; font-size:12px; color:var(--ink-soft); border-top:1px solid var(--line);}
+  @media (max-width:640px){
+    .topbar{padding:12px 16px;}
+    .hero{padding:32px 16px 4px;}
+    .hero h1{font-size:26px;}
+    main{padding:28px 16px 60px;}
+    .stats,.note{margin-left:16px;margin-right:16px;padding-left:16px;padding-right:16px;}
+    .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="mark">D18 <small>&middot; A NEW DAY RESEARCH</small></div>
+  <nav>
+    <a href="#tops">Tops</a>
+    <a href="#bottoms">Bottoms</a>
+    <a href="#dress">Dress</a>
+  </nav>
+</div>
+
+<div class="hero">
+  <div class="eyebrow">Target Dept 018 &middot; Women's RTW</div>
+  <h1>A New Day 리서치 대시보드</h1>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="n">13</div><div class="l">🆕 NEW (Floor Pad 대조 완료) &middot; T7·B4·D2</div></div>
+  <div class="stat"><div class="n">1</div><div class="l">신규 018 &middot; Top 0 · Bottom 0 · Dress 1</div></div>
+  <div class="stat"><div class="n">12</div><div class="l">신규 D349 (reference) &middot; Top 7 · Bottom 4 · Dress 1</div></div>
+</div>
+
+<div class="filterbar" style="margin-left:28px;">
+  <button id="filterNew" class="active" onclick="filterCards('new')">🆕 신규 스타일만 (13)</button>
+  <button id="filterAll" onclick="filterCards('all')">전체 의류 보기 (13)</button>
+</div>
+
+<div class="note"><b>Snapshot 2026-12-16</b> &middot; T.com A New Day 신상 페이지 의류 138개(Like-New/Open Box 재판매 20개 제외) 중, 이전 스냅샷(9/11, 9/30, 10/14, 11/4, 11/18, 12/2)에 없던 <b>신규 스타일 13개</b>를 정리했습니다. 상품명/소재가 같고 DPCI(컬러)만 다른 0개는 '전체 의류 보기'에서 "SAME STYLE"로 표시돼요. 이전 스냅샷: <a href='2026-12-02.html'>2026-12-02</a> &middot; <a href='2026-11-18.html'>2026-11-18</a> &middot; <a href='2026-11-04.html'>2026-11-04</a> &middot; <a href='2026-10-14.html'>2026-10-14</a> &middot; <a href='2026-09-30.html'>2026-09-30</a> &middot; <a href='2026-09-11.html'>2026-09-11</a></div>
+
+<main id="content">
+<div class="section-head sec-TOPS" id="tops">
+  <h2>Tops</h2>
+  <span class="cnt">7 new / 7 styles</span>
+  <span class="desc">Tops, Tees, Knits, Shirts, Sweaters, Jackets</span>
+</div>
+<div class="subfilter" id="subfilter-tops">
+  <div class="grp">
+    <button class="active" data-val="all" data-label="ALL" onclick="setDept('tops','all',this)">ALL</button>
+    <button data-val="349" data-label="349" onclick="setDept('tops','349',this)">349 (7)</button>
+  </div>
+</div>
+<div class="grid">
+  <div class="card" data-new="1" data-section="tops" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1015387320" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_9cbd275b-336f-4e38-a20c-f870b3fd227b?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Long Sleeve Ribbed Turtleneck Top" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_951d83c2-1ccb-46cf-9bf9-949ce3aee439?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1015387320" target="_blank" rel="noopener">Women&#39;s Long Sleeve Ribbed Turtleneck Top</a>
+      <div class="price"><span class='sale'>$14.00</span> <s>$20.00</s></div>
+      <div class="dpci-row"><span class="dpci">349-00-5837</span><span class="badge ref">D349</span></div>
+      <div class="material">Jersey, 96% Rayon, 4% Spandex</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1015387464" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_197494de-9a90-42a5-a1d6-85dc3960386e?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Long Sleeve Ribbed Contrast Trim Top" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_a390d65e-dcfb-474c-aab8-feeff02c8f5c?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1015387464" target="_blank" rel="noopener">Women&#39;s Long Sleeve Ribbed Contrast Trim Top</a>
+      <div class="price"><span class='sale'>$17.50</span> <s>$25.00</s></div>
+      <div class="dpci-row"><span class="dpci">349-00-6094</span><span class="badge ref">D349</span></div>
+      <div class="material">Jersey, 96% Rayon, 4% Spandex</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1015465530" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_4b21310e-10a9-4142-8521-d7db4b315137?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Long Sleeve Boat Neck Bubble Hem Top" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_54c94cf8-9df5-4926-a53a-3444a7f1566f?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1015465530" target="_blank" rel="noopener">Women&#39;s Long Sleeve Boat Neck Bubble Hem Top</a>
+      <div class="price"><span class='sale'>$21.00</span> <s>$30.00</s></div>
+      <div class="dpci-row"><span class="dpci">349-00-7347</span><span class="badge ref">D349</span></div>
+      <div class="material">Knit, 94% Rayon, 6% Spandex</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1015465407" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_513dd9ae-5c8c-46c4-a11e-3e43ad014212?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Long Sleeve Collared Cardigan Sweater" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_7d3fa8e2-1b21-4bd9-8e1c-e3895b0997a4?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1015465407" target="_blank" rel="noopener">Women&#39;s Long Sleeve Collared Cardigan Sweater</a>
+      <div class="price"><span class='sale'>$26.60</span> <s>$38.00</s></div>
+      <div class="dpci-row"><span class="dpci">349-00-8250</span><span class="badge ref">D349</span></div>
+      <div class="material">Ribbed, 97% Polyester, 3% Spandex</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a href="https://www.target.com/p/-/A-1015465414" target="_blank" rel="noopener"><img src="https://target.scene7.com/is/image/Target/GUEST_7f4aea3d-039d-4319-9597-a3827593bde8?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Long Sleeve Mock Neck Pullover Sweater" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1015465414" target="_blank" rel="noopener">Women&#39;s Long Sleeve Mock Neck Pullover Sweater</a>
+      <div class="price"><span class='sale'>$25.20</span> <s>$36.00</s></div>
+      <div class="dpci-row"><span class="dpci">349-00-8273</span><span class="badge ref">D349</span></div>
+      <div class="material">Ribbed, 97% Polyester, 3% Spandex</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1015387425" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_dc26fab9-d0e8-4afc-814e-54dba413e7fa?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Long Sleeve Button-Front Top" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_41a6c74e-3776-4e6a-be2d-28d70c5ddad2?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1015387425" target="_blank" rel="noopener">Women&#39;s Long Sleeve Button-Front Top</a>
+      <div class="price"><span class='sale'>$15.40</span> <s>$22.00</s></div>
+      <div class="dpci-row"><span class="dpci">349-00-8736</span><span class="badge ref">D349</span></div>
+      <div class="material">Jersey, 92% Recycled Polyester, 8% Spandex</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1015387699" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_871338e9-d6dd-4d54-8154-4a23bf2152ff?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Cocoon Sleeve Seam Detail V-Neck Pullover Sweatshirt" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_2b42bc84-10ef-4167-982c-44e02a6b87bd?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1015387699" target="_blank" rel="noopener">Women&#39;s Cocoon Sleeve Seam Detail V-Neck Pullover Sweatshirt</a>
+      <div class="price"><span class='sale'>$24.50</span> <s>$35.00</s></div>
+      <div class="dpci-row"><span class="dpci">349-00-9383</span><span class="badge ref">D349</span></div>
+      <div class="material">Jersey, 78% Cotton, 5% Recycled Cotton, 17% Recycled Polyester</div>
+    </div>
+  </div>
+</div>
+<div class="section-head sec-BOTTOMS" id="bottoms">
+  <h2>Bottoms</h2>
+  <span class="cnt">4 new / 4 styles</span>
+  <span class="desc">Pants, Skirts, Shorts</span>
+</div>
+<div class="subfilter" id="subfilter-bottoms">
+  <div class="grp">
+    <button class="active" data-val="all" data-label="ALL" onclick="setDept('bottoms','all',this)">ALL</button>
+    <button data-val="349" data-label="349" onclick="setDept('bottoms','349',this)">349 (4)</button>
+  </div>
+</div>
+<div class="grid">
+  <div class="card" data-new="1" data-section="bottoms" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1015387333" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_cca4d84f-b1b0-4e8c-9565-422320f96a3d?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Barrel Leg Sweatpants" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_1c35faa6-9c86-4f46-bdc2-380c240b82af?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1015387333" target="_blank" rel="noopener">Women&#39;s Barrel Leg Sweatpants</a>
+      <div class="price">$35.00</div>
+      <div class="dpci-row"><span class="dpci">349-01-5857</span><span class="badge ref">D349</span></div>
+      <div class="material">Jersey, 78% Cotton, 5% Recycled Cotton, 17% Recycled Polyester</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="bottoms" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1015387386" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_de0e56a4-a68a-4836-90a3-a17542691e89?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Pleated Barrel Leg Pull-On Pants" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_93ff1213-bc79-4c84-9e06-1f5a7757b276?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1015387386" target="_blank" rel="noopener">Women&#39;s Pleated Barrel Leg Pull-On Pants</a>
+      <div class="price">$38.00</div>
+      <div class="dpci-row"><span class="dpci">349-01-6516</span><span class="badge ref">D349</span></div>
+      <div class="material">Woven, 77% Rayon, 20% Nylon, 3% Spandex</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="bottoms" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1015387367" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_352d71e6-0942-47f9-92d8-cad541b817f2?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Elastic Waist Wide Leg Pants" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_051c2c09-b538-4b89-8554-439f749aa3f6?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1015387367" target="_blank" rel="noopener">Women&#39;s Elastic Waist Wide Leg Pants</a>
+      <div class="price">$30.00</div>
+      <div class="dpci-row"><span class="dpci">349-01-6615</span><span class="badge ref">D349</span></div>
+      <div class="material">Jersey, 92% Recycled Polyester, 8% Spandex</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="bottoms" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1015530279" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_0871eb13-e309-4448-8afa-62bff1f8480a?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s High-Rise Sequin Midi A-Line Skirt" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_d1c4d283-2bd1-4021-8301-da2f7050c146?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1015530279" target="_blank" rel="noopener">Women&#39;s High-Rise Sequin Midi A-Line Skirt</a>
+      <div class="price">$40.00</div>
+      <div class="dpci-row"><span class="dpci">349-01-8534</span><span class="badge ref">D349</span></div>
+      <div class="material">Power Mesh, 95% Recycled Polyester, 5% Spandex</div>
+    </div>
+  </div>
+</div>
+<div class="section-head sec-DRESS" id="dress">
+  <h2>Dress</h2>
+  <span class="cnt">2 new / 2 styles</span>
+  <span class="desc">Dresses</span>
+</div>
+<div class="subfilter" id="subfilter-dress">
+  <div class="grp">
+    <button class="active" data-val="all" data-label="ALL" onclick="setDept('dress','all',this)">ALL</button>
+    <button data-val="018" data-label="018" onclick="setDept('dress','018',this)">018 (1)</button>
+    <button data-val="349" data-label="349" onclick="setDept('dress','349',this)">349 (1)</button>
+  </div>
+  <div class="grp">
+    <button class="active" data-val="all" data-label="ALL" onclick="setCat('dress','all',this)">ALL</button>
+    <button data-val="WOVEN" data-label="WOVEN" onclick="setCat('dress','WOVEN',this)">WOVEN (1)</button>
+  </div>
+</div>
+<div class="grid">
+  <div class="card" data-new="1" data-section="dress" data-dept="018" data-cat="WOVEN">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1016432796" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_686dd838-d946-4e37-b628-e8dde439dc6a?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Midi Dress" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_a310a0ec-ff65-4e19-ac2a-5b25a9a0f621?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1016432796" target="_blank" rel="noopener">Women&#39;s Midi Dress</a>
+      <div class="price">$40.00</div>
+      <div class="dpci-row"><span class="dpci">018-03-7250</span><span class="badge own">018</span></div>
+      <div class="material">Chiffon, 100% Recycled Polyester</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="dress" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1015387502" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_87ba0f19-93f4-4f71-bd2f-b3146aeb683e?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Long Sleeve Tie Waist Midi A-Line Dress" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_8ca0183d-bc4a-48a4-a9e9-ab5f58a2620d?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1015387502" target="_blank" rel="noopener">Women&#39;s Long Sleeve Tie Waist Midi A-Line Dress</a>
+      <div class="price">$42.00</div>
+      <div class="dpci-row"><span class="dpci">349-02-9176</span><span class="badge ref">D349</span></div>
+      <div class="material">Jersey, 92% Recycled Polyester, 8% Spandex</div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer>Sae-A Target11 &middot; D18 A New Day Research &middot; T.com 신상 페이지 기준 스냅샷 (2026-12-16)</footer>
+
+<script>
+var filterState = {
+  newOnly: true,
+  tops: { dept:'all', cat:'all' },
+  bottoms: { dept:'all', cat:'all' },
+  dress: { dept:'all', cat:'all' }
+};
+applyFilters();
+
+function filterCards(mode){
+  filterState.newOnly = (mode === 'new');
+  document.getElementById('filterAll').classList.toggle('active', mode==='all');
+  document.getElementById('filterNew').classList.toggle('active', mode==='new');
+  applyFilters();
+}
+
+function setDept(section, dept, btn){
+  filterState[section].dept = dept;
+  var bar = btn.closest('.grp');
+  bar.querySelectorAll('button').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  if (dept !== '018') {
+    filterState[section].cat = 'all';
+    var catBar = bar.parentElement.querySelectorAll('.grp')[1];
+    if (catBar) {
+      catBar.querySelectorAll('button').forEach(function(b){ b.classList.remove('active'); });
+      catBar.querySelector('button').classList.add('active');
+    }
+  }
+  applyFilters();
+}
+
+function setCat(section, cat, btn){
+  filterState[section].cat = cat;
+  var bar = btn.closest('.grp');
+  bar.querySelectorAll('button').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  if (cat !== 'all') {
+    filterState[section].dept = '018';
+    var deptBar = bar.parentElement.querySelectorAll('.grp')[0];
+    if (deptBar) {
+      deptBar.querySelectorAll('button').forEach(function(b){ b.classList.remove('active'); });
+      deptBar.querySelectorAll('button')[1].classList.add('active');
+    }
+  }
+  applyFilters();
+}
+
+function applyFilters(){
+  document.querySelectorAll('.card').forEach(function(c){
+    var sec = c.getAttribute('data-section');
+    var st = filterState[sec] || { dept:'all', cat:'all' };
+    var ok = true;
+    if (filterState.newOnly && c.getAttribute('data-new') !== '1') ok = false;
+    if (st.dept !== 'all' && c.getAttribute('data-dept') !== st.dept) ok = false;
+    if (st.cat !== 'all' && c.getAttribute('data-cat') !== st.cat) ok = false;
+    c.classList.toggle('is-hidden', !ok);
+  });
+  ['tops','bottoms','dress'].forEach(updateCounts);
+}
+
+function countCards(section, deptVal, catVal){
+  var cards = document.querySelectorAll('.card[data-section="'+section+'"]');
+  var n = 0;
+  cards.forEach(function(c){
+    if (filterState.newOnly && c.getAttribute('data-new') !== '1') return;
+    if (deptVal !== 'all' && c.getAttribute('data-dept') !== deptVal) return;
+    if (catVal !== 'all' && c.getAttribute('data-cat') !== catVal) return;
+    n++;
+  });
+  return n;
+}
+
+function updateCounts(section){
+  var sf = document.getElementById('subfilter-'+section);
+  if (!sf) return;
+  var grps = sf.querySelectorAll('.grp');
+  var st = filterState[section];
+  if (grps[0]) {
+    grps[0].querySelectorAll('button').forEach(function(b){
+      var v = b.getAttribute('data-val');
+      var label = b.getAttribute('data-label');
+      if (v === 'all') { b.textContent = label; return; }
+      b.textContent = label + ' (' + countCards(section, v, st.cat) + ')';
+    });
+  }
+  if (grps[1]) {
+    grps[1].querySelectorAll('button').forEach(function(b){
+      var v = b.getAttribute('data-val');
+      var label = b.getAttribute('data-label');
+      if (v === 'all') { b.textContent = label; return; }
+      b.textContent = label + ' (' + countCards(section, st.dept, v) + ')';
+    });
+  }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1169 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D18 A New Day Research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f3ef;
+    --surface:#ffffff;
+    --ink:#241f1d;
+    --ink-soft:#7a6f68;
+    --line:#e8ddd4;
+    --accent:#7d2e3b;
+    --accent-soft:#f3e1e2;
+    --tops:#a8563f;      --tops-tint:#faece4;
+    --bottoms:#5b6b45;   --bottoms-tint:#eef1e4;
+    --dress:#5d4a80;     --dress-tint:#efe9f6;
+    --ref-badge:#8a7f76; --ref-badge-tint:#efeae4;
+    --shadow: 0 1px 2px rgba(40,25,20,0.06), 0 6px 20px -8px rgba(40,25,20,0.18);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#1b1714; --surface:#241f1c; --ink:#f1e9e2; --ink-soft:#b3a89f; --line:#3a322c;
+      --accent:#e08b98; --accent-soft:#3a2529;
+      --tops:#e0a58e; --tops-tint:#332420;
+      --bottoms:#a9bb90; --bottoms-tint:#26291f;
+      --dress:#b6a3dd; --dress-tint:#292239;
+      --ref-badge:#c2b7ac; --ref-badge-tint:#2c2620;
+      --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 8px 24px -10px rgba(0,0,0,0.6);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#1b1714; --surface:#241f1c; --ink:#f1e9e2; --ink-soft:#b3a89f; --line:#3a322c;
+    --accent:#e08b98; --accent-soft:#3a2529;
+    --tops:#e0a58e; --tops-tint:#332420;
+    --bottoms:#a9bb90; --bottoms-tint:#26291f;
+    --dress:#b6a3dd; --dress-tint:#292239;
+    --ref-badge:#c2b7ac; --ref-badge-tint:#2c2620;
+    --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 8px 24px -10px rgba(0,0,0,0.6);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:'Work Sans',-apple-system,'Malgun Gothic',sans-serif; -webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:'Fraunces',Georgia,serif; text-wrap:balance; margin:0;}
+  a{color:inherit;}
+  .topbar{position:sticky; top:0; z-index:50; display:flex; align-items:center; gap:20px; padding:14px 28px; background:var(--surface); border-bottom:1px solid var(--line); box-shadow:var(--shadow);}
+  .topbar .mark{font-family:'Fraunces',serif; font-weight:700; font-size:17px; display:flex; align-items:baseline; gap:6px;}
+  .topbar .mark small{font-family:'Work Sans',sans-serif; font-weight:500; font-size:11px; color:var(--ink-soft); letter-spacing:.04em;}
+  .topbar nav{display:flex; gap:4px; margin-left:auto; flex-wrap:wrap;}
+  .topbar nav a{font-size:13px; font-weight:600; padding:7px 14px; border-radius:100px; text-decoration:none; color:var(--ink-soft); transition:background .15s, color .15s;}
+  .topbar nav a:hover{background:var(--accent-soft); color:var(--accent);}
+  .topbar nav a:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+
+  .hero{max-width:1200px; margin:0 auto; padding:44px 28px 8px;}
+  .hero .eyebrow{font-size:12px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--accent); margin-bottom:10px;}
+  .hero h1{font-size:34px; font-weight:600; line-height:1.15;}
+  .hero p.sub{color:var(--ink-soft); font-size:15px; margin-top:10px; max-width:64ch; line-height:1.6;}
+
+  .stats{max-width:1200px; margin:26px auto 0; padding:0 28px; display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:14px; overflow:hidden;}
+  .stat{background:var(--surface); padding:16px 18px;}
+  .stat .n{font-family:'Fraunces',serif; font-size:26px; font-weight:600; font-variant-numeric:tabular-nums;}
+  .stat .l{font-size:11.5px; color:var(--ink-soft); margin-top:2px; letter-spacing:.02em;}
+
+  .note{max-width:1200px; margin:22px auto 0; padding:12px 18px; background:var(--accent-soft); border-radius:10px; font-size:13px; color:var(--ink); margin-left:28px; margin-right:28px;}
+  .note b{color:var(--accent);}
+
+  main{max-width:1200px; margin:0 auto; padding:36px 28px 80px;}
+
+  .section-head{display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; padding:14px 20px; border-radius:12px; margin:44px 0 20px;}
+  .section-head:first-child{margin-top:0;}
+  .section-head h2{font-size:22px; font-weight:600;}
+  .section-head .cnt{font-size:13px; font-weight:600; opacity:.8;}
+  .section-head .desc{font-size:12.5px; opacity:.75; width:100%;}
+  .sec-TOPS{background:var(--tops-tint); color:var(--tops);}
+  .sec-BOTTOMS{background:var(--bottoms-tint); color:var(--bottoms);}
+  .sec-DRESS{background:var(--dress-tint); color:var(--dress);}
+  .sec-TOPS h2, .sec-BOTTOMS h2, .sec-DRESS h2{color:var(--ink);}
+
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:16px;}
+  .card{background:var(--surface); border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow); overflow:hidden; display:flex; flex-direction:column;}
+  .card img{display:block; width:100%; height:auto; transition:opacity .15s ease;}
+  .card .imgwrap{position:relative; overflow:hidden; background:var(--bg);}
+  .card .imgwrap img.back{position:absolute; inset:0; opacity:0;}
+  .card .imgwrap:hover img.back{opacity:1;}
+  .card .imgwrap:hover img.front{opacity:0;}
+  .card .meta{padding:10px 12px 12px; display:flex; flex-direction:column; gap:5px;}
+  .card .pname{font-size:12.5px; font-weight:600; color:var(--ink); text-decoration:none; line-height:1.35;}
+  .card .pname:hover{color:var(--accent); text-decoration:underline;}
+  .card a img{cursor:pointer;}
+  .card .dpci-row{display:flex; align-items:center; justify-content:space-between; gap:6px;}
+  .card .dpci{font-family:'IBM Plex Mono',monospace; font-size:11.5px; font-weight:500; color:var(--ink);}
+  .badge{font-family:'IBM Plex Mono',monospace; font-size:9.5px; font-weight:600; padding:2px 7px; border-radius:100px; letter-spacing:.03em; white-space:nowrap;}
+  .badge.own{background:var(--accent-soft); color:var(--accent);}
+  .badge.ref{background:var(--ref-badge-tint); color:var(--ref-badge);}
+  .card{position:relative;}
+  .newribbon{position:absolute; top:8px; left:8px; z-index:2; background:#c0392b; color:#fff; font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:600; letter-spacing:.04em; padding:3px 8px; border-radius:100px; box-shadow:0 1px 3px rgba(0,0,0,.25);}
+  .filterbar{display:flex; gap:8px; align-items:center; margin:14px 0 0; flex-wrap:wrap;}
+  .filterbar button{font-family:'Work Sans',sans-serif; font-size:12.5px; font-weight:600; padding:7px 14px; border-radius:100px; border:1px solid var(--line); background:var(--surface); color:var(--ink-soft); cursor:pointer;}
+  .filterbar button.active{background:#c0392b; color:#fff; border-color:#c0392b;}
+  .card.is-hidden{display:none;}
+  .subfilter{display:flex; gap:6px; flex-wrap:wrap; align-items:center; padding:10px 20px 0;}
+  .subfilter .grp{display:flex; gap:4px; align-items:center; background:var(--surface); border:1px solid var(--line); border-radius:100px; padding:3px;}
+  .subfilter button{font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600; padding:5px 11px; border-radius:100px; border:none; background:transparent; color:var(--ink-soft); cursor:pointer;}
+  .subfilter button.active{background:var(--accent); color:#fff;}
+  .subfilter .sep{width:1px; height:16px; background:var(--line); margin:0 2px;}
+  .card .material{font-size:11px; color:var(--ink-soft); line-height:1.4;}
+  .card .price{font-family:'Fraunces',serif; font-size:14px; font-weight:600; color:var(--ink); font-variant-numeric:tabular-nums;}
+
+  .card .same{font-size:10.5px; line-height:1.35; color:var(--ink-soft); background:var(--bg); border:1px dashed var(--line); border-radius:6px; padding:3px 7px;}
+  .card[data-new="0"] .imgwrap, .card[data-new="0"] > a > img{opacity:.75;}
+  .card .price .sale{color:#c0392b;}
+  .card .price s{color:#222; font-size:12px; font-weight:400; margin-left:2px;}
+  footer{max-width:1200px; margin:0 auto; padding:20px 28px 60px; font-size:12px; color:var(--ink-soft); border-top:1px solid var(--line);}
+  @media (max-width:640px){
+    .topbar{padding:12px 16px;}
+    .hero{padding:32px 16px 4px;}
+    .hero h1{font-size:26px;}
+    main{padding:28px 16px 60px;}
+    .stats,.note{margin-left:16px;margin-right:16px;padding-left:16px;padding-right:16px;}
+    .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="mark">D18 <small>&middot; A NEW DAY RESEARCH</small></div>
+  <nav>
+    <a href="#tops">Tops</a>
+    <a href="#bottoms">Bottoms</a>
+    <a href="#dress">Dress</a>
+  </nav>
+</div>
+
+<div class="hero">
+  <div class="eyebrow">Target Dept 018 &middot; Women's RTW</div>
+  <h1>A New Day 리서치 대시보드</h1>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="n">81</div><div class="l">🆕 NEW (Floor Pad 대조 완료) &middot; T42·B25·D14</div></div>
+  <div class="stat"><div class="n">27</div><div class="l">신규 018 &middot; Top 13 · Bottom 9 · Dress 5</div></div>
+  <div class="stat"><div class="n">54</div><div class="l">신규 D349 (reference) &middot; Top 29 · Bottom 16 · Dress 9</div></div>
+</div>
+
+<div class="filterbar" style="margin-left:28px;">
+  <button id="filterNew" class="active" onclick="filterCards('new')">🆕 신규 스타일만 (81)</button>
+  <button id="filterAll" onclick="filterCards('all')">전체 의류 보기 (85)</button>
+</div>
+
+<div class="note"><b>Snapshot 2026-12-30</b> &middot; T.com A New Day 신상 페이지 의류 124개(Like-New/Open Box 재판매 16개 제외) 중, 이전 스냅샷(9/11, 9/30, 10/14, 11/4, 11/18, 12/2, 12/16)에 없던 <b>신규 스타일 81개</b>를 정리했습니다. 상품명/소재가 같고 DPCI(컬러)만 다른 4개는 '전체 의류 보기'에서 "SAME STYLE"로 표시돼요. 이전 스냅샷: <a href='2026-12-16.html'>2026-12-16</a> &middot; <a href='2026-12-02.html'>2026-12-02</a> &middot; <a href='2026-11-18.html'>2026-11-18</a> &middot; <a href='2026-11-04.html'>2026-11-04</a> &middot; <a href='2026-10-14.html'>2026-10-14</a> &middot; <a href='2026-09-30.html'>2026-09-30</a> &middot; <a href='2026-09-11.html'>2026-09-11</a></div>
+
+<main id="content">
+<div class="section-head sec-TOPS" id="tops">
+  <h2>Tops</h2>
+  <span class="cnt">42 new / 45 styles</span>
+  <span class="desc">Tops, Tees, Knits, Shirts, Sweaters, Jackets</span>
+</div>
+<div class="subfilter" id="subfilter-tops">
+  <div class="grp">
+    <button class="active" data-val="all" data-label="ALL" onclick="setDept('tops','all',this)">ALL</button>
+    <button data-val="018" data-label="018" onclick="setDept('tops','018',this)">018 (14)</button>
+    <button data-val="349" data-label="349" onclick="setDept('tops','349',this)">349 (31)</button>
+  </div>
+  <div class="grp">
+    <button class="active" data-val="all" data-label="ALL" onclick="setCat('tops','all',this)">ALL</button>
+    <button data-val="KNIT" data-label="KNIT" onclick="setCat('tops','KNIT',this)">KNIT (5)</button>
+    <button data-val="WOVEN" data-label="WOVEN" onclick="setCat('tops','WOVEN',this)">WOVEN (2)</button>
+    <button data-val="SWEATER" data-label="SWEATER" onclick="setCat('tops','SWEATER',this)">SWEATER (4)</button>
+    <button data-val="JACKET" data-label="JACKET" onclick="setCat('tops','JACKET',this)">JACKET (3)</button>
+  </div>
+</div>
+<div class="grid">
+  <div class="card" data-new="1" data-section="tops" data-dept="018" data-cat="KNIT">
+    <span class="newribbon">NEW</span>
+    <a href="https://www.target.com/p/-/A-1012300845" target="_blank" rel="noopener"><img src="https://target.scene7.com/is/image/Target/GUEST_fe2f5bf4-8d6a-4c0e-b9e2-166c4489c4c9?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Soft Sculpt Muscle Tank Top" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1012300845" target="_blank" rel="noopener">Women&#39;s Soft Sculpt Muscle Tank Top</a>
+      <div class="price">$12.00</div>
+      <div class="dpci-row"><span class="dpci">018-20-1138</span><span class="badge own">018</span></div>
+      <div class="material">Jersey, 56% Cotton, 37% Modal, 7% Spandex</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="018" data-cat="KNIT">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1012759759" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_89e60ba2-1bd0-4ae4-830e-f8c7a0df0289?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Short Sleeve Polished T-Shirt" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_4163a50c-6f45-4d9d-9e49-d79b63559cbe?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1012759759" target="_blank" rel="noopener">Women&#39;s Short Sleeve Polished T-Shirt</a>
+      <div class="price">$12.00</div>
+      <div class="dpci-row"><span class="dpci">018-20-1258</span><span class="badge own">018</span></div>
+      <div class="material">Interlock, 100% Cotton</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="018" data-cat="KNIT">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1012368989" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_49f09637-0799-49c2-bb8d-516e4df83cfb?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Refined Ribbed Ballet Tank Top" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_a939fa34-e096-4ce5-aeb5-284de4fef9f1?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1012368989" target="_blank" rel="noopener">Women&#39;s Refined Ribbed Ballet Tank Top</a>
+      <div class="price">$8.00</div>
+      <div class="dpci-row"><span class="dpci">018-20-1356</span><span class="badge own">018</span></div>
+      <div class="material">1 x 1 Rib, 96% Cotton, 4% Spandex</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="018" data-cat="KNIT">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1013231832" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_f36d3dfa-05bb-4ba8-a702-459da6615e2e?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Short Sleeve Icon Fitted T-Shirt" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_c888111d-24c4-42ab-878b-0d2ada12dacf?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1013231832" target="_blank" rel="noopener">Women&#39;s Short Sleeve Icon Fitted T-Shirt</a>
+      <div class="price">$8.00</div>
+      <div class="dpci-row"><span class="dpci">018-20-1652</span><span class="badge own">018</span></div>
+      <div class="material">1 x 1 Rib, 96% Cotton, 4% Spandex</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="018" data-cat="WOVEN">
+    <span class="newribbon">NEW</span>
+    <a href="https://www.target.com/p/-/A-1012227032" target="_blank" rel="noopener"><img src="https://target.scene7.com/is/image/Target/GUEST_22d4877e-8283-4545-947d-c166aa1d5781?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Long Sleeve Button-Up Essential Collared Shirt" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1012227032" target="_blank" rel="noopener">Women&#39;s Long Sleeve Button-Up Essential Collared Shirt</a>
+      <div class="price">$25.00</div>
+      <div class="dpci-row"><span class="dpci">018-02-7146</span><span class="badge own">018</span></div>
+      <div class="material">Woven, 100% Cotton</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="018" data-cat="WOVEN">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1013231734" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_a7aaeff2-8434-4797-8d34-caac4f2b3c1a?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Long Sleeve Button-Up Blouse" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_d6218352-c31d-4e4f-828e-61685dc14528?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1013231734" target="_blank" rel="noopener">Women&#39;s Long Sleeve Button-Up Blouse</a>
+      <div class="price">$28.00</div>
+      <div class="dpci-row"><span class="dpci">018-02-8797</span><span class="badge own">018</span></div>
+      <div class="material">Woven, 90% Rayon, 10% Nylon</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="018" data-cat="SWEATER">
+    <span class="newribbon">NEW</span>
+    <a href="https://www.target.com/p/-/A-1012314897" target="_blank" rel="noopener"><img src="https://target.scene7.com/is/image/Target/GUEST_8a157b7f-99ba-44e8-92e8-471e814ed5c5?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Double Layer Fine Gauge Featherweight Button-Up Crewneck Cardigan" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1012314897" target="_blank" rel="noopener">Women&#39;s Double Layer Fine Gauge Featherweight Button-Up Crewneck Cardigan</a>
+      <div class="price">$30.00</div>
+      <div class="dpci-row"><span class="dpci">018-13-5656</span><span class="badge own">018</span></div>
+      <div class="material">Jersey, 54% Recycled Polyester, 20% Nylon, 20% Acrylic, 6% Wool</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="018" data-cat="SWEATER">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1012314904" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_b32c086f-3a65-4bf3-acc3-75a0dc4a07d9?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Double Layer Fine Gauge Featherweight Crewneck Pullover Sweater" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_30bc2c1d-49fe-4fa3-8871-9e0109d711f3?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1012314904" target="_blank" rel="noopener">Women&#39;s Double Layer Fine Gauge Featherweight Crewneck Pullover Sweater</a>
+      <div class="price">$30.00</div>
+      <div class="dpci-row"><span class="dpci">018-13-5659</span><span class="badge own">018</span></div>
+      <div class="material">Jersey, 54% Recycled Polyester, 20% Nylon, 20% Acrylic, 6% Wool</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="018" data-cat="SWEATER">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1012226899" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_6736d8b3-8fd6-41e7-a724-39d091af6c13?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Ribbed Crewneck Sweater Top" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_23a75135-7318-4445-8906-aaf4f9b1ee2b?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1012226899" target="_blank" rel="noopener">Women&#39;s Ribbed Crewneck Sweater Top</a>
+      <div class="price">$25.00</div>
+      <div class="dpci-row"><span class="dpci">018-13-6583</span><span class="badge own">018</span></div>
+      <div class="material">Ribbed, 55% Viscose, 24% Nylon, 21% Recycled Polyester</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="018" data-cat="SWEATER">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1012226653" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_fb32f531-729c-41e9-a01b-c58d1e7b2c73?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Cotton Crewneck Pullover Sweater" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_87852e14-2b42-4344-9090-585316b1428c?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1012226653" target="_blank" rel="noopener">Women&#39;s Cotton Crewneck Pullover Sweater</a>
+      <div class="price">$30.00</div>
+      <div class="dpci-row"><span class="dpci">018-13-7477</span><span class="badge own">018</span></div>
+      <div class="material">Jersey, 100% Cotton</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="018" data-cat="JACKET">
+    <span class="newribbon">NEW</span>
+    <a href="https://www.target.com/p/-/A-1012236582" target="_blank" rel="noopener"><img src="https://target.scene7.com/is/image/Target/GUEST_43c964c7-035e-4460-8ae7-76258d9eaf7e?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Long Sleeve Tie-Waist Blazer" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1012236582" target="_blank" rel="noopener">Women&#39;s Long Sleeve Tie-Waist Blazer</a>
+      <div class="price">$50.00</div>
+      <div class="dpci-row"><span class="dpci">018-06-1700</span><span class="badge own">018</span></div>
+      <div class="material">Woven, 100% Recycled Polyester</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="018" data-cat="JACKET">
+    <span class="newribbon">NEW</span>
+    <a href="https://www.target.com/p/-/A-1012236622" target="_blank" rel="noopener"><img src="https://target.scene7.com/is/image/Target/GUEST_7769b8c9-0360-402b-961a-dfb2424df160?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Long Sleeve Button-Up Long Trench Coat" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1012236622" target="_blank" rel="noopener">Women&#39;s Long Sleeve Button-Up Long Trench Coat</a>
+      <div class="price">$55.00</div>
+      <div class="dpci-row"><span class="dpci">018-12-0422</span><span class="badge own">018</span></div>
+      <div class="material">Woven, 100% Cotton</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="018" data-cat="JACKET">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1012199774" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_b6cd265e-071f-4045-a96b-877df77baa45?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Button-Up Iconic Trench Coat" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_437a2816-4046-4b22-a46e-3412084ccb5d?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1012199774" target="_blank" rel="noopener">Women&#39;s Button-Up Iconic Trench Coat</a>
+      <div class="price">$50.00</div>
+      <div class="dpci-row"><span class="dpci">018-12-1094</span><span class="badge own">018</span></div>
+      <div class="material">Twill, 95% Cotton, 5% Recycled Cotton</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1015746103" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_83aeee7e-fb6c-48db-8a57-c54cd0ebb57a?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Short Sleeve Crewneck Sweater" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_918aed8f-5128-46d5-955b-3cf71ead6617?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1015746103" target="_blank" rel="noopener">Women&#39;s Short Sleeve Crewneck Sweater</a>
+      <div class="price">$36.00</div>
+      <div class="dpci-row"><span class="dpci">349-00-5624</span><span class="badge ref">D349</span></div>
+      <div class="material">Jersey, 75% Recycled Polyester, 25% Nylon</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1015746055" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_7ec9e7e4-3dee-4ed6-9af5-3156d1e793f2?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Long Sleeve Crewneck Pullover Sweater" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_fc658435-a0ed-43ec-a589-1f84fdf75151?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1015746055" target="_blank" rel="noopener">Women&#39;s Long Sleeve Crewneck Pullover Sweater</a>
+      <div class="price">$40.00</div>
+      <div class="dpci-row"><span class="dpci">349-00-5999</span><span class="badge ref">D349</span></div>
+      <div class="material">Jersey, 75% Recycled Polyester, 25% Nylon</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1015465729" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_bb7a7851-2090-4c7b-917b-54e1a17c0017?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Cap Sleeve Jacquard Satin Mandarin Collar Top" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_798c69cd-34ee-42d7-86b4-e2af3fcd9435?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1015465729" target="_blank" rel="noopener">Women&#39;s Cap Sleeve Jacquard Satin Mandarin Collar Top</a>
+      <div class="price">$28.00</div>
+      <div class="dpci-row"><span class="dpci">349-00-6040</span><span class="badge ref">D349</span></div>
+      <div class="material">Jacquard Weave, 97% Polyester, 3% Spandex</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1015465465" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_4687a0a6-5d1c-4e68-bb22-595259c28ef6?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s 3/4 Sleeve Collared Cropped Button-Front Shirt" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_e85a8f79-2eca-4e64-a8c5-73acb983ecb3?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1015465465" target="_blank" rel="noopener">Women&#39;s 3/4 Sleeve Collared Cropped Button-Front Shirt</a>
+      <div class="price">$34.00</div>
+      <div class="dpci-row"><span class="dpci">349-00-6170</span><span class="badge ref">D349</span></div>
+      <div class="material">Poplin, 70% Cotton, 30% Recycled Cotton</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1015465510" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_7e9ae10f-1353-41fd-ba43-dae62ba04f04?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Long Sleeve Funnel Neck Poplin Blouse" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_4b02a1d2-2c04-4283-a4e1-92555adad9d5?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1015465510" target="_blank" rel="noopener">Women&#39;s Long Sleeve Funnel Neck Poplin Blouse</a>
+      <div class="price">$34.00</div>
+      <div class="dpci-row"><span class="dpci">349-00-6465</span><span class="badge ref">D349</span></div>
+      <div class="material">Poplin, 80% Cotton, 20% Recycled Cotton</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1015746221" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_e53e8295-b72f-4cf1-bcb2-a0e6812ee030?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Long Sleeve High V-Neck Pullover Sweater" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_2c44cc7b-5b2e-420d-9504-ab7ff0c3307d?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1015746221" target="_blank" rel="noopener">Women&#39;s Long Sleeve High V-Neck Pullover Sweater</a>
+      <div class="price">$40.00</div>
+      <div class="dpci-row"><span class="dpci">349-00-6618</span><span class="badge ref">D349</span></div>
+      <div class="material">Jersey, 75% Recycled Polyester, 25% Nylon</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a href="https://www.target.com/p/-/A-1015629010" target="_blank" rel="noopener"><img src="https://target.scene7.com/is/image/Target/GUEST_caee470e-a4b5-4c73-9c7b-7434bfbe027b?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Long Sleeve Draped Wrap Top" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1015629010" target="_blank" rel="noopener">Women&#39;s Long Sleeve Draped Wrap Top</a>
+      <div class="price">$25.00</div>
+      <div class="dpci-row"><span class="dpci">349-00-6716</span><span class="badge ref">D349</span></div>
+      <div class="material">1 x 1 Rib, 67% Rayon, 28% Acrylic, 5% Spandex</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1016007406" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_8c80c6bd-7e96-4812-9814-a6fd37777814?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Balloon Long Sleeve Layered Tie-Neck Bubble Hem Blouse" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_911e3d8b-fca8-4659-b522-8b7956df2012?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1016007406" target="_blank" rel="noopener">Women&#39;s Balloon Long Sleeve Layered Tie-Neck Bubble Hem Blouse</a>
+      <div class="price">$35.00</div>
+      <div class="dpci-row"><span class="dpci">349-00-6886</span><span class="badge ref">D349</span></div>
+      <div class="material">Woven, 100% Recycled Polyester</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1015628997" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_e92ba9bd-e4f7-4468-86c6-5ef65e6cf877?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Raglan Long Sleeve Gathered Knit Top" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_e5149a65-f438-48bc-8f3c-a534a70a4f00?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1015628997" target="_blank" rel="noopener">Women&#39;s Raglan Long Sleeve Gathered Knit Top</a>
+      <div class="price">$25.00</div>
+      <div class="dpci-row"><span class="dpci">349-00-7040</span><span class="badge ref">D349</span></div>
+      <div class="material">Jersey, 90% Modal, 10% Spandex</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a href="https://www.target.com/p/-/A-1015745988" target="_blank" rel="noopener"><img src="https://target.scene7.com/is/image/Target/GUEST_af1ce7b7-07ba-4557-952a-ac4c14adebf5?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Long Sleeve Cozy Layer V-Neck Cardigan Sweater" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1015745988" target="_blank" rel="noopener">Women&#39;s Long Sleeve Cozy Layer V-Neck Cardigan Sweater</a>
+      <div class="price">$40.00</div>
+      <div class="dpci-row"><span class="dpci">349-00-7055</span><span class="badge ref">D349</span></div>
+      <div class="material">Sweater Knit, 60% Recycled Polyester, 32% Polyester, 5% Wool, 3% Spandex</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1015387125" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_d5f2ec35-25ef-489e-934f-813d465ad75b?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Long Sleeve V-Neck Lace Peplum Top" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_986cbe0f-3804-48f7-82ef-e109feb2425a?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1015387125" target="_blank" rel="noopener">Women&#39;s Long Sleeve V-Neck Lace Peplum Top</a>
+      <div class="price">$34.00</div>
+      <div class="dpci-row"><span class="dpci">349-00-7268</span><span class="badge ref">D349</span></div>
+      <div class="material">Lace, 97% Recycled Nylon, 3% Spandex</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1016007186" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_07fb29b2-e432-4b7d-9961-ae0fe8635af9?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Side-Tie Turtleneck Top" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_840a4cc3-a223-4586-811a-5a345b2ebc7f?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1016007186" target="_blank" rel="noopener">Women&#39;s Side-Tie Turtleneck Top</a>
+      <div class="price">$30.00</div>
+      <div class="dpci-row"><span class="dpci">349-00-7372</span><span class="badge ref">D349</span></div>
+      <div class="material">Woven, Satin, 100% Recycled Polyester</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1016007372" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_82c60d38-e94c-4ae0-92b8-4ff78dfb915e?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Stand Collar Button-Down Vest" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_150e8534-18c3-4564-b2e2-2dd92dd31af3?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1016007372" target="_blank" rel="noopener">Women&#39;s Stand Collar Button-Down Vest</a>
+      <div class="price">$38.00</div>
+      <div class="dpci-row"><span class="dpci">349-00-7510</span><span class="badge ref">D349</span></div>
+      <div class="material">Woven, 100% Nylon</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1016008792" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_c23327fc-ce20-4405-b841-53ba31d4fbf9?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Fitted Suit Vest" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_01596988-acee-413e-ae28-e8f1fc5957b1?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1016008792" target="_blank" rel="noopener">Women&#39;s Fitted Suit Vest</a>
+      <div class="price">$38.00</div>
+      <div class="dpci-row"><span class="dpci">349-00-7701</span><span class="badge ref">D349</span></div>
+      <div class="material">Woven, 98% Polyester, 2% Spandex</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1015629046" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_b6c3c75c-4fa8-414d-8685-c7e4737596da?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Ruched Asymmetrical Top" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_dff6ea53-3d3c-4b74-8e68-6536a8374fcc?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1015629046" target="_blank" rel="noopener">Women&#39;s Ruched Asymmetrical Top</a>
+      <div class="price">$25.00</div>
+      <div class="dpci-row"><span class="dpci">349-00-7831</span><span class="badge ref">D349</span></div>
+      <div class="material">Velvet, 92% Recycled Polyester, 8% Spandex</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1016007298" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_80b70a1c-bb2f-4ea1-8285-105a7bcc47f2?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Fringe Scarf Detail Top" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_812252cb-f2fa-4a1a-860c-4d2a1bb8c610?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1016007298" target="_blank" rel="noopener">Women&#39;s Fringe Scarf Detail Top</a>
+      <div class="price">$35.00</div>
+      <div class="dpci-row"><span class="dpci">349-00-7877</span><span class="badge ref">D349</span></div>
+      <div class="material">Woven, Satin, 100% Recycled Polyester</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1015746021" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_ac7402f5-8325-4b34-ae9e-caf3bced0bd6?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Long Sleeve Cozy High Neck Pullover Sweater" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_aead0b20-08af-4f7e-9d38-60200eed8cf4?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1015746021" target="_blank" rel="noopener">Women&#39;s Long Sleeve Cozy High Neck Pullover Sweater</a>
+      <div class="price">$35.00</div>
+      <div class="dpci-row"><span class="dpci">349-00-7982</span><span class="badge ref">D349</span></div>
+      <div class="material">Sweater Knit, 80% Recycled Polyester, 20% Nylon</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1015465575" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_4aed26a1-c108-4b9a-8f85-a7e379f77eb9?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Cap Sleeve Draped Mock Neck Satin Top" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_8a0d49d9-7b37-45f2-ae85-39d272f3981d?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1015465575" target="_blank" rel="noopener">Women&#39;s Cap Sleeve Draped Mock Neck Satin Top</a>
+      <div class="price">$34.00</div>
+      <div class="dpci-row"><span class="dpci">349-00-8036</span><span class="badge ref">D349</span></div>
+      <div class="material">Satin, 98% Recycled Polyester, 2% Spandex</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1015530250" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_30b55f13-b8fa-4982-9f44-f023da7c3127?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Long Sleeve Satin Femme Button-Front Collared Shirt" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_2c373e27-b824-4bff-92af-438e5c19fddd?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1015530250" target="_blank" rel="noopener">Women&#39;s Long Sleeve Satin Femme Button-Front Collared Shirt</a>
+      <div class="price">$34.00</div>
+      <div class="dpci-row"><span class="dpci">349-00-8209</span><span class="badge ref">D349</span></div>
+      <div class="material">Satin, 100% Recycled Polyester</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a href="https://www.target.com/p/-/A-1016007401" target="_blank" rel="noopener"><img src="https://target.scene7.com/is/image/Target/GUEST_6c2b5991-f44b-4262-b744-48247ea2f91e?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Long Sleeve Ruched Knit Top" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1016007401" target="_blank" rel="noopener">Women&#39;s Long Sleeve Ruched Knit Top</a>
+      <div class="price">$28.00</div>
+      <div class="dpci-row"><span class="dpci">349-00-8310</span><span class="badge ref">D349</span></div>
+      <div class="material">Knit, 95% Rayon, 5% Spandex</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1015746140" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_f2a646c4-7b50-4f62-a319-f46fca31e722?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Sweater Vest" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_665098d1-d339-4bee-a176-588b81eb0ab6?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1015746140" target="_blank" rel="noopener">Women&#39;s Sweater Vest</a>
+      <div class="price">$36.00</div>
+      <div class="dpci-row"><span class="dpci">349-00-8705</span><span class="badge ref">D349</span></div>
+      <div class="material">Jacquard Knit, 100% Nylon</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1016007260" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_463e38ca-15e0-41aa-a139-9af53d4a2e1b?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Off the Shoulder Mesh Top" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_5f504121-c483-472d-92a6-c5801fab5e89?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1016007260" target="_blank" rel="noopener">Women&#39;s Off the Shoulder Mesh Top</a>
+      <div class="price">$30.00</div>
+      <div class="dpci-row"><span class="dpci">349-00-8745</span><span class="badge ref">D349</span></div>
+      <div class="material">Mesh, Knit, 95% Recycled Polyester, 5% Spandex</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1015811408" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_5d3818ec-5bf6-47a4-a24b-975c47a6022a?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Short Sleeve Asymmetrical Top" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_08e89d63-08f6-4cd6-a719-84b3c1d322b3?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1015811408" target="_blank" rel="noopener">Women&#39;s Short Sleeve Asymmetrical Top</a>
+      <div class="price">$32.00</div>
+      <div class="dpci-row"><span class="dpci">349-00-8845</span><span class="badge ref">D349</span></div>
+      <div class="material">Woven, Knit, Chiffon, 100% Recycled Polyester</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1015465617" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_74e20b5c-9a67-455b-b342-66bee4718f18?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Balloon Long Sleeve Boat Neck Bubble Hem Poplin Blouse" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_6936ce52-323d-4e57-97fc-63bc8c55c042?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1015465617" target="_blank" rel="noopener">Women&#39;s Balloon Long Sleeve Boat Neck Bubble Hem Poplin Blouse</a>
+      <div class="price">$32.00</div>
+      <div class="dpci-row"><span class="dpci">349-00-8933</span><span class="badge ref">D349</span></div>
+      <div class="material">Poplin, 80% Cotton, 20% Recycled Cotton</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1015465473" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_fdc86352-0761-4ff1-a35c-f40f2f3e2c5e?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Long Sleeve Collared Tie Neck Poplin Blouse" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_311761f7-ecec-4920-a0f2-7576497f79ad?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1015465473" target="_blank" rel="noopener">Women&#39;s Long Sleeve Collared Tie Neck Poplin Blouse</a>
+      <div class="price">$34.00</div>
+      <div class="dpci-row"><span class="dpci">349-00-8960</span><span class="badge ref">D349</span></div>
+      <div class="material">Poplin, 70% Cotton, 30% Recycled Cotton</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a href="https://www.target.com/p/-/A-1015465598" target="_blank" rel="noopener"><img src="https://target.scene7.com/is/image/Target/GUEST_56fcd585-78a7-4aa3-9274-9f5c276f9ac7?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Puff 3/4 Sleeve Boat Neck Poplin Blouse" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1015465598" target="_blank" rel="noopener">Women&#39;s Puff 3/4 Sleeve Boat Neck Poplin Blouse</a>
+      <div class="price">$32.00</div>
+      <div class="dpci-row"><span class="dpci">349-00-9261</span><span class="badge ref">D349</span></div>
+      <div class="material">Poplin, 80% Cotton, 20% Recycled Cotton</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1015387476" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_146f1970-7d23-4542-b607-672bb0babf87?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Long Sleeve Lettuce Edge Top" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_ef0034da-2bef-4982-80e3-10a5a5dabb9f?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1015387476" target="_blank" rel="noopener">Women&#39;s Long Sleeve Lettuce Edge Top</a>
+      <div class="price">$20.00</div>
+      <div class="dpci-row"><span class="dpci">349-00-9407</span><span class="badge ref">D349</span></div>
+      <div class="material">Jersey, 64% Recycled Polyester, 28% Rayon, 8% Spandex</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1016007443" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_5d6cf8bb-feb9-498c-bf6d-7283b7bd0787?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Scarf Detail Quilted Jacket" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_f6e10cb4-67d3-4fb3-9bc0-30b167d75af4?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1016007443" target="_blank" rel="noopener">Women&#39;s Scarf Detail Quilted Jacket</a>
+      <div class="price">$53.00</div>
+      <div class="dpci-row"><span class="dpci">349-03-5751</span><span class="badge ref">D349</span></div>
+      <div class="material">Woven, 100% Recycled Polyester</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="tops" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1016008806" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_147b8882-b370-47de-948d-981e95575fb7?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Funnel Neck Elasticated Hem Jacket" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_ca6c2511-e9f5-4fb7-9eba-55854c048287?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1016008806" target="_blank" rel="noopener">Women&#39;s Funnel Neck Elasticated Hem Jacket</a>
+      <div class="price">$45.00</div>
+      <div class="dpci-row"><span class="dpci">349-03-7422</span><span class="badge ref">D349</span></div>
+      <div class="material">Woven, 100% Polyester</div>
+    </div>
+  </div>
+  <div class="card" data-new="0" data-section="tops" data-dept="018" data-cat="KNIT">
+    <a href="https://www.target.com/p/-/A-1013026663" target="_blank" rel="noopener"><img src="https://target.scene7.com/is/image/Target/GUEST_046cdbb1-dc7b-45e7-806a-02b7362659fc?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Long Sleeve Lace Trim Top" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1013026663" target="_blank" rel="noopener">Women&#39;s Long Sleeve Lace Trim Top</a>
+      <div class="price">$15.00</div>
+      <div class="dpci-row"><span class="dpci">018-01-5041</span><span class="badge own">018</span></div>
+      <div class="material">1 x 1 Rib, 58% Cotton, 39% Modal, 3% Spandex</div>
+      <div class="same">SAME STYLE &middot; prev DPCI 018-01-7619, 018-01-3305</div>
+    </div>
+  </div>
+  <div class="card" data-new="0" data-section="tops" data-dept="349" data-cat="">
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1015746087" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_f088d4eb-7cab-4006-be27-cd3580c2116a?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Short Sleeve Crewneck Pullover Sweater" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_9e1e648a-aaa2-43d9-ac9b-20fb8d8d1ab5?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1015746087" target="_blank" rel="noopener">Women&#39;s Short Sleeve Crewneck Pullover Sweater</a>
+      <div class="price">$40.00</div>
+      <div class="dpci-row"><span class="dpci">349-00-6916</span><span class="badge ref">D349</span></div>
+      <div class="material">Jacquard Knit, 100% Nylon</div>
+      <div class="same">SAME STYLE &middot; prev DPCI 018-13-8833, 018-13-8685, 018-13-7882</div>
+    </div>
+  </div>
+  <div class="card" data-new="0" data-section="tops" data-dept="349" data-cat="">
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1013635987" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_790a9207-f558-45c5-bd71-5e181c821ec1?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Short Sleeve Sweater Knit T-Shirt" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_fb3cf180-2edc-4d0d-a52c-791f35d8c164?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1013635987" target="_blank" rel="noopener">Women&#39;s Short Sleeve Sweater Knit T-Shirt</a>
+      <div class="price">$25.00</div>
+      <div class="dpci-row"><span class="dpci">349-00-8743</span><span class="badge ref">D349</span></div>
+      <div class="material">Sweater Knit, 47% Rayon, 28% Polyester, 20% Nylon, 5% Spandex</div>
+      <div class="same">SAME STYLE &middot; prev DPCI 349-00-4969, 349-00-4958</div>
+    </div>
+  </div>
+</div>
+<div class="section-head sec-BOTTOMS" id="bottoms">
+  <h2>Bottoms</h2>
+  <span class="cnt">25 new / 26 styles</span>
+  <span class="desc">Pants, Skirts, Shorts</span>
+</div>
+<div class="subfilter" id="subfilter-bottoms">
+  <div class="grp">
+    <button class="active" data-val="all" data-label="ALL" onclick="setDept('bottoms','all',this)">ALL</button>
+    <button data-val="018" data-label="018" onclick="setDept('bottoms','018',this)">018 (10)</button>
+    <button data-val="349" data-label="349" onclick="setDept('bottoms','349',this)">349 (16)</button>
+  </div>
+  <div class="grp">
+    <button class="active" data-val="all" data-label="ALL" onclick="setCat('bottoms','all',this)">ALL</button>
+    <button data-val="PANTS" data-label="PANTS" onclick="setCat('bottoms','PANTS',this)">PANTS (8)</button>
+    <button data-val="SKIRTS" data-label="SKIRTS" onclick="setCat('bottoms','SKIRTS',this)">SKIRTS (2)</button>
+  </div>
+</div>
+<div class="grid">
+  <div class="card" data-new="1" data-section="bottoms" data-dept="018" data-cat="PANTS">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1012305264" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_ce2a3fca-13d6-4706-8761-53a0eed1135e?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s High-Rise Ponte Bootcut Leg Pants" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_b3abf05a-a5fe-47a5-becc-47495f76a412?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1012305264" target="_blank" rel="noopener">Women&#39;s High-Rise Ponte Bootcut Leg Pants</a>
+      <div class="price">$30.00</div>
+      <div class="dpci-row"><span class="dpci">018-04-4151</span><span class="badge own">018</span></div>
+      <div class="material">Ponte di Roma, 68% Rayon, 27% Nylon, 5% Spandex</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="bottoms" data-dept="018" data-cat="PANTS">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1012305297" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_84f617ae-89bb-4c98-9e3b-d262f2a04bf8?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Mid-Rise Drawstring Straight Leg Pull-On Pants" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_498f3669-2631-4f0d-9e87-20a27cdd2dd9?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1012305297" target="_blank" rel="noopener">Women&#39;s Mid-Rise Drawstring Straight Leg Pull-On Pants</a>
+      <div class="price">$28.00</div>
+      <div class="dpci-row"><span class="dpci">018-04-4425</span><span class="badge own">018</span></div>
+      <div class="material">Crepe, 100% Recycled Polyester</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="bottoms" data-dept="018" data-cat="PANTS">
+    <span class="newribbon">NEW</span>
+    <a href="https://www.target.com/p/-/A-1012305267" target="_blank" rel="noopener"><img src="https://target.scene7.com/is/image/Target/GUEST_bc292a59-c3de-43fc-bd00-8d28d6c7df62?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s High-Rise Barrel Pants" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1012305267" target="_blank" rel="noopener">Women&#39;s High-Rise Barrel Pants</a>
+      <div class="price">$30.00</div>
+      <div class="dpci-row"><span class="dpci">018-04-6205</span><span class="badge own">018</span></div>
+      <div class="material">Woven, 92% Recycled Polyester, 6% Rayon, 2% Spandex</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="bottoms" data-dept="018" data-cat="PANTS">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1013275780" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_ce3c5f2a-baa5-4177-bfa1-3220e92e8a74?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Regular Rise Scarf Straight Leg Pants" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_7f4d2be4-4335-4d81-aa60-6ab64f416061?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1013275780" target="_blank" rel="noopener">Women&#39;s Regular Rise Scarf Straight Leg Pants</a>
+      <div class="price">$35.00</div>
+      <div class="dpci-row"><span class="dpci">018-04-7546</span><span class="badge own">018</span></div>
+      <div class="material">Woven, 55% Cotton, 5% Recycled Cotton, 40% Rayon</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="bottoms" data-dept="018" data-cat="PANTS">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1012305404" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_8dfa0059-8179-4086-bc76-867c1ecbac3a?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s High-Rise Straight Leg Chino Pants" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_eefe4d68-9497-4d65-9a66-a4f8132c4f6b?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1012305404" target="_blank" rel="noopener">Women&#39;s High-Rise Straight Leg Chino Pants</a>
+      <div class="price">$30.00</div>
+      <div class="dpci-row"><span class="dpci">018-04-8172</span><span class="badge own">018</span></div>
+      <div class="material">Woven, 100% Cotton</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="bottoms" data-dept="018" data-cat="PANTS">
+    <span class="newribbon">NEW</span>
+    <a href="https://www.target.com/p/-/A-1012300877" target="_blank" rel="noopener"><img src="https://target.scene7.com/is/image/Target/GUEST_afb7304d-8e5e-4c79-a3c0-b00023b07006?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s High-Rise Ponte Slim Straight Leg Pants" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1012300877" target="_blank" rel="noopener">Women&#39;s High-Rise Ponte Slim Straight Leg Pants</a>
+      <div class="price">$30.00</div>
+      <div class="dpci-row"><span class="dpci">018-04-8724</span><span class="badge own">018</span></div>
+      <div class="material">Ponte di Roma, 68% Rayon, 27% Nylon, 5% Spandex</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="bottoms" data-dept="018" data-cat="PANTS">
+    <span class="newribbon">NEW</span>
+    <a href="https://www.target.com/p/-/A-1012300878" target="_blank" rel="noopener"><img src="https://target.scene7.com/is/image/Target/GUEST_908a0201-d9f5-459d-8790-fa07ebfb9833?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Mid-Rise Ponte Wide Leg Pants" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1012300878" target="_blank" rel="noopener">Women&#39;s Mid-Rise Ponte Wide Leg Pants</a>
+      <div class="price">$30.00</div>
+      <div class="dpci-row"><span class="dpci">018-04-9682</span><span class="badge own">018</span></div>
+      <div class="material">Ponte di Roma, 68% Rayon, 27% Nylon, 5% Spandex</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="bottoms" data-dept="018" data-cat="SKIRTS">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1012236797" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_7e0d4e72-44a6-4d9f-b0aa-b5db2a1130c4?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Knee-Length Midi Skirt" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_70a1e3f8-4910-4763-ab42-15e701d4a49c?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1012236797" target="_blank" rel="noopener">Women&#39;s Knee-Length Midi Skirt</a>
+      <div class="price">$25.00</div>
+      <div class="dpci-row"><span class="dpci">018-05-4482</span><span class="badge own">018</span></div>
+      <div class="material">Woven, 100% Rayon</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="bottoms" data-dept="018" data-cat="SKIRTS">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1013231877" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_2d6c0aa3-86b4-43e6-8c69-17d313b03407?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Godet Volie Pleated Midi Skirt" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_8c5478ee-e1af-4652-afb1-015ce8b1d475?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1013231877" target="_blank" rel="noopener">Women&#39;s Godet Volie Pleated Midi Skirt</a>
+      <div class="price">$30.00</div>
+      <div class="dpci-row"><span class="dpci">018-05-4796</span><span class="badge own">018</span></div>
+      <div class="material">Woven, 85% Lyocell, 15% Polyester</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="bottoms" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1016007323" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_45975ba7-62a5-4065-86c5-f77778d57c38?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Mid-Rise Relaxed Leg Stirrup Pants" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_e264e7bb-bad3-42e4-8478-267d2745720a?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1016007323" target="_blank" rel="noopener">Women&#39;s Mid-Rise Relaxed Leg Stirrup Pants</a>
+      <div class="price">$38.00</div>
+      <div class="dpci-row"><span class="dpci">349-01-3612</span><span class="badge ref">D349</span></div>
+      <div class="material">Woven, 100% Recycled Polyester</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="bottoms" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1016007316" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_bfbd2dbc-f118-4025-b905-13b743d65c2b?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Mid-Rise Tie-Waist Wide Leg Pants" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_de0e8bc5-1fd8-48bd-8c8d-379c980eb6b7?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1016007316" target="_blank" rel="noopener">Women&#39;s Mid-Rise Tie-Waist Wide Leg Pants</a>
+      <div class="price">$38.00</div>
+      <div class="dpci-row"><span class="dpci">349-01-3877</span><span class="badge ref">D349</span></div>
+      <div class="material">Woven, 100% Recycled Polyester</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="bottoms" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a href="https://www.target.com/p/-/A-1016007367" target="_blank" rel="noopener"><img src="https://target.scene7.com/is/image/Target/GUEST_febe72ac-4135-4dba-9b4b-0909693ac0e1?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s High-Rise Subtle Shine Lace Hem Maxi Skirt" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1016007367" target="_blank" rel="noopener">Women&#39;s High-Rise Subtle Shine Lace Hem Maxi Skirt</a>
+      <div class="price">$38.00</div>
+      <div class="dpci-row"><span class="dpci">349-01-4196</span><span class="badge ref">D349</span></div>
+      <div class="material">Lace, Woven, 100% Recycled Polyester</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="bottoms" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1016008762" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_216eb283-7a3d-4c2a-a404-1f7cb768a9b3?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Mid-Rise Pleated Straight Leg Suit Trousers" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_30b97c89-3f08-4071-a5bf-b75486a6e011?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1016008762" target="_blank" rel="noopener">Women&#39;s Mid-Rise Pleated Straight Leg Suit Trousers</a>
+      <div class="price">$40.00</div>
+      <div class="dpci-row"><span class="dpci">349-01-4395</span><span class="badge ref">D349</span></div>
+      <div class="material">Woven, 100% Polyester</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="bottoms" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1016007448" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_4c27fa62-8b91-4064-a462-8a692cb13c4b?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s High-Rise Twist-Front Knit Midi Skirt" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_292c8bca-56cb-4a69-9399-a0ba691558d5?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1016007448" target="_blank" rel="noopener">Women&#39;s High-Rise Twist-Front Knit Midi Skirt</a>
+      <div class="price">$35.00</div>
+      <div class="dpci-row"><span class="dpci">349-01-4456</span><span class="badge ref">D349</span></div>
+      <div class="material">Knit, 95% Rayon, 5% Spandex</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="bottoms" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1016007302" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_746c1a62-36a5-4c0c-95e3-bb57993198ea?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Mid-Rise Ruffle Detail Flowy Midi Skirt" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_207998cc-c89f-4ef7-9d39-1c048e7fd20e?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1016007302" target="_blank" rel="noopener">Women&#39;s Mid-Rise Ruffle Detail Flowy Midi Skirt</a>
+      <div class="price">$38.00</div>
+      <div class="dpci-row"><span class="dpci">349-01-4602</span><span class="badge ref">D349</span></div>
+      <div class="material">Woven, 100% Recycled Polyester</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="bottoms" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a href="https://www.target.com/p/-/A-1015465687" target="_blank" rel="noopener"><img src="https://target.scene7.com/is/image/Target/GUEST_eac0cea5-dc5a-4171-ad31-ecbde708cecf?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Mid-Rise Jacqaurd Satin Flared Skirt" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1015465687" target="_blank" rel="noopener">Women&#39;s Mid-Rise Jacqaurd Satin Flared Skirt</a>
+      <div class="price">$35.00</div>
+      <div class="dpci-row"><span class="dpci">349-01-4625</span><span class="badge ref">D349</span></div>
+      <div class="material">Jacquard Weave, 97% Polyester, 3% Spandex</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="bottoms" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1016008737" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_45ae4709-20ea-48d8-bdae-166e14363481?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Mid-Rise Button Detail Straight Midi Skirt" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_84a298a9-62cd-4204-b452-0e2d4b83e7d0?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1016008737" target="_blank" rel="noopener">Women&#39;s Mid-Rise Button Detail Straight Midi Skirt</a>
+      <div class="price">$35.00</div>
+      <div class="dpci-row"><span class="dpci">349-01-6251</span><span class="badge ref">D349</span></div>
+      <div class="material">Woven, 100% Polyester</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="bottoms" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1015465697" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_1dd8dcaf-d879-4e7e-8e61-e6393b03b09f?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Mid-Rise Jacqaurd Satin Wide Leg Pants" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_d15ff576-7922-4d2e-8b5b-1514152aca2f?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1015465697" target="_blank" rel="noopener">Women&#39;s Mid-Rise Jacqaurd Satin Wide Leg Pants</a>
+      <div class="price">$32.00</div>
+      <div class="dpci-row"><span class="dpci">349-01-7521</span><span class="badge ref">D349</span></div>
+      <div class="material">Jacquard Weave, 97% Polyester, 3% Spandex</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="bottoms" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1016007412" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_e43c516b-cb67-40e8-a886-ba65582598a4?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Mid-Rise Wide Leg Layered Waist Pull-On Pants" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_115dbb8d-9a3d-4349-9855-e95bbd424cf5?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1016007412" target="_blank" rel="noopener">Women&#39;s Mid-Rise Wide Leg Layered Waist Pull-On Pants</a>
+      <div class="price">$38.00</div>
+      <div class="dpci-row"><span class="dpci">349-01-8055</span><span class="badge ref">D349</span></div>
+      <div class="material">Woven, 100% Recycled Polyester</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="bottoms" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1016008789" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_aa849e5a-c447-494d-8a84-9b45eca06047?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s High-Rise Pleated Wide Leg Pants" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_eb8d389d-2c27-47d2-b4c2-70ff3e610fac?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1016008789" target="_blank" rel="noopener">Women&#39;s High-Rise Pleated Wide Leg Pants</a>
+      <div class="price">$40.00</div>
+      <div class="dpci-row"><span class="dpci">349-01-8125</span><span class="badge ref">D349</span></div>
+      <div class="material">Woven, 98% Polyester, 2% Spandex</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="bottoms" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1016007251" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_e9eac30c-255c-4cdc-8e9a-ddac204dc103?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Mid-Rise Elastic Waist Side-Tie Midi A-Line Skirt" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_043f58b2-9006-4bd6-ac82-0872cee03d9a?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1016007251" target="_blank" rel="noopener">Women&#39;s Mid-Rise Elastic Waist Side-Tie Midi A-Line Skirt</a>
+      <div class="price">$40.00</div>
+      <div class="dpci-row"><span class="dpci">349-01-8503</span><span class="badge ref">D349</span></div>
+      <div class="material">Woven, 69% Recycled Polyester, 31% Rayon</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="bottoms" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1015530263" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_dfb5afb8-bf9e-44d8-9892-b24636d3c47d?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Satin Wide Leg Elastic Waist Pull-On Pants" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_499fb237-9600-4ee5-8eab-befcf7c7347a?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1015530263" target="_blank" rel="noopener">Women&#39;s Satin Wide Leg Elastic Waist Pull-On Pants</a>
+      <div class="price">$34.00</div>
+      <div class="dpci-row"><span class="dpci">349-01-8655</span><span class="badge ref">D349</span></div>
+      <div class="material">Satin, 100% Recycled Polyester</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="bottoms" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1016007284" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_f56c9c28-b207-4b2b-a103-e338abced528?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Mid-Rise Fringe Hem Midi A-Line Skirt" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_169a5595-6eb2-4bce-897c-a9070efdd4bb?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1016007284" target="_blank" rel="noopener">Women&#39;s Mid-Rise Fringe Hem Midi A-Line Skirt</a>
+      <div class="price">$36.00</div>
+      <div class="dpci-row"><span class="dpci">349-01-9271</span><span class="badge ref">D349</span></div>
+      <div class="material">Woven, 100% Recycled Polyester</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="bottoms" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1015465579" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_8f294b29-8ae8-474b-83b8-1e0dc2713eb5?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Mid-Rise Satin Bias Cut Midi A-Line Skirt" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_c0c00a3c-dbea-4154-a7df-ab51c74cf48a?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1015465579" target="_blank" rel="noopener">Women&#39;s Mid-Rise Satin Bias Cut Midi A-Line Skirt</a>
+      <div class="price">$36.00</div>
+      <div class="dpci-row"><span class="dpci">349-01-9379</span><span class="badge ref">D349</span></div>
+      <div class="material">Satin, 98% Recycled Polyester, 2% Spandex</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="bottoms" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1016076025" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_2f7e1861-695d-435c-a960-63c7458b52a9?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Mid-Rise Ankle Length Layered Waist Wide Leg Pull-On Pants" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_4c977d8e-85d6-4f65-bc58-03b69fae9b00?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1016076025" target="_blank" rel="noopener">Women&#39;s Mid-Rise Ankle Length Layered Waist Wide Leg Pull-On Pants</a>
+      <div class="price">$40.00</div>
+      <div class="dpci-row"><span class="dpci">349-01-9994</span><span class="badge ref">D349</span></div>
+      <div class="material">Woven, 100% Recycled Polyester</div>
+    </div>
+  </div>
+  <div class="card" data-new="0" data-section="bottoms" data-dept="018" data-cat="PANTS">
+    <a class="imgwrap" href="https://www.target.com/p/-/A-95296293" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_1f620676-3268-4d7b-9392-7a7976a0ec64?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Mid-Rise Mini Kick Flare Pants" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_320c2735-c14d-4099-ab19-7d9a36d93536?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-95296293" target="_blank" rel="noopener">Women&#39;s Mid-Rise Mini Kick Flare Pants</a>
+      <div class="price">$28.00</div>
+      <div class="dpci-row"><span class="dpci">018-04-8785</span><span class="badge own">018</span></div>
+      <div class="material">Knit, 65% Rayon, 30% Nylon, 5% Spandex</div>
+      <div class="same">SAME STYLE &middot; prev DPCI 018-04-8787</div>
+    </div>
+  </div>
+</div>
+<div class="section-head sec-DRESS" id="dress">
+  <h2>Dress</h2>
+  <span class="cnt">14 new / 14 styles</span>
+  <span class="desc">Dresses</span>
+</div>
+<div class="subfilter" id="subfilter-dress">
+  <div class="grp">
+    <button class="active" data-val="all" data-label="ALL" onclick="setDept('dress','all',this)">ALL</button>
+    <button data-val="018" data-label="018" onclick="setDept('dress','018',this)">018 (5)</button>
+    <button data-val="349" data-label="349" onclick="setDept('dress','349',this)">349 (9)</button>
+  </div>
+  <div class="grp">
+    <button class="active" data-val="all" data-label="ALL" onclick="setCat('dress','all',this)">ALL</button>
+    <button data-val="WOVEN" data-label="WOVEN" onclick="setCat('dress','WOVEN',this)">WOVEN (4)</button>
+    <button data-val="SWEATER" data-label="SWEATER" onclick="setCat('dress','SWEATER',this)">SWEATER (1)</button>
+  </div>
+</div>
+<div class="grid">
+  <div class="card" data-new="1" data-section="dress" data-dept="018" data-cat="WOVEN">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1012236869" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_ef19a426-467d-4950-b5a3-da08ed7cfb0b?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Puff Short Sleeve Maxi Dress" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_db580d85-f65e-4af5-9e9e-39fd0280cb9a?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1012236869" target="_blank" rel="noopener">Women&#39;s Puff Short Sleeve Maxi Dress</a>
+      <div class="price">$35.00</div>
+      <div class="dpci-row"><span class="dpci">018-03-7230</span><span class="badge own">018</span></div>
+      <div class="material">Woven, 85% Rayon, 15% Nylon</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="dress" data-dept="018" data-cat="WOVEN">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1013187620" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_2387ce80-52cc-4f46-8ac6-7b74aae6f6e3?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Button-Front Midi Shirt Dress" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_a1574a2d-4e38-4031-a179-32d052e98c82?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1013187620" target="_blank" rel="noopener">Women&#39;s Button-Front Midi Shirt Dress</a>
+      <div class="price">$32.00</div>
+      <div class="dpci-row"><span class="dpci">018-03-7963</span><span class="badge own">018</span></div>
+      <div class="material">Woven, 100% Cotton</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="dress" data-dept="018" data-cat="WOVEN">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1016335661" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_55a43ae0-3a9d-46ca-9f1f-14749e38a126?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Short Sleeve Button-Front Midi Shirt Dress" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_f0e46ae3-7a38-4b95-b597-8922db43a41b?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1016335661" target="_blank" rel="noopener">Women&#39;s Short Sleeve Button-Front Midi Shirt Dress</a>
+      <div class="price">$35.00</div>
+      <div class="dpci-row"><span class="dpci">018-03-7993</span><span class="badge own">018</span></div>
+      <div class="material">Poplin, 100% Cotton</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="dress" data-dept="018" data-cat="WOVEN">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1013187710" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_470da228-3fed-475e-829e-a5bef70a65b7?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Scarf Wrap Side-Tie Midi Dress" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_1cd56d05-8742-43f9-93dd-1b9a0557fdbb?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1013187710" target="_blank" rel="noopener">Women&#39;s Scarf Wrap Side-Tie Midi Dress</a>
+      <div class="price">$35.00</div>
+      <div class="dpci-row"><span class="dpci">018-03-8013</span><span class="badge own">018</span></div>
+      <div class="material">Woven, 98% Polyester, 2% Spandex</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="dress" data-dept="018" data-cat="SWEATER">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1012721670" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_42005bb9-c868-47df-af76-2f485bf264b3?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Ribbed Sculpted Adaptive Sweater Dress" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_7910e69b-6627-4b70-b0f4-cd56986b7d99?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1012721670" target="_blank" rel="noopener">Women&#39;s Ribbed Sculpted Adaptive Sweater Dress</a>
+      <div class="price">$38.00</div>
+      <div class="dpci-row"><span class="dpci">018-14-5387</span><span class="badge own">018</span></div>
+      <div class="material">2 x 2 Rib, 55% Viscose, 24% Nylon, 21% Recycled Polyester</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="dress" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1015629052" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_ab4efcc6-eb8f-4612-ad18-920ed9e7020c?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Flutter Cap Sleeve Lace Trim Midi Fit and Flare Dress" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_0fadd122-d58f-4d0e-b0bb-389f2318e013?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1015629052" target="_blank" rel="noopener">Women&#39;s Flutter Cap Sleeve Lace Trim Midi Fit and Flare Dress</a>
+      <div class="price">$38.00</div>
+      <div class="dpci-row"><span class="dpci">349-02-3418</span><span class="badge ref">D349</span></div>
+      <div class="material">Velvet, 92% Recycled Polyester, 8% Spandex</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="dress" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1016007427" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_5e5a55a0-424b-4641-9ce2-fc3cef9157f4?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Flutter Cap Sleeve Midi Dress" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_a6c8ad08-6727-4b97-a439-dde4e739ae89?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1016007427" target="_blank" rel="noopener">Women&#39;s Flutter Cap Sleeve Midi Dress</a>
+      <div class="price">$40.00</div>
+      <div class="dpci-row"><span class="dpci">349-02-4058</span><span class="badge ref">D349</span></div>
+      <div class="material">Lace, Woven, 100% Recycled Polyester</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="dress" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a href="https://www.target.com/p/-/A-1016007211" target="_blank" rel="noopener"><img src="https://target.scene7.com/is/image/Target/GUEST_fe8846f0-6585-4379-bfba-0093cd0c9fae?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Subtle Shine Lace Hem Mini Dress" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1016007211" target="_blank" rel="noopener">Women&#39;s Subtle Shine Lace Hem Mini Dress</a>
+      <div class="price">$35.00</div>
+      <div class="dpci-row"><span class="dpci">349-02-4521</span><span class="badge ref">D349</span></div>
+      <div class="material">Lace, Woven, Satin, 100% Recycled Polyester</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="dress" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1015629027" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_e9b60799-64dd-4255-bbc5-edf8c439f825?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Long Sleeve Draped Button Sleeve Dress" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_282197d1-1441-4c3b-b1d6-e9e052aec0a3?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1015629027" target="_blank" rel="noopener">Women&#39;s Long Sleeve Draped Button Sleeve Dress</a>
+      <div class="price">$38.00</div>
+      <div class="dpci-row"><span class="dpci">349-02-4583</span><span class="badge ref">D349</span></div>
+      <div class="material">Flatback Rib, 96% Rayon, 4% Spandex</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="dress" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1016007454" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_3fe0a0ca-362e-4fcf-8b63-34140197c48a?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Lace Trim Maxi Dress" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_8768841e-48dd-45fd-aa56-bcf0149d6dd0?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1016007454" target="_blank" rel="noopener">Women&#39;s Lace Trim Maxi Dress</a>
+      <div class="price">$40.00</div>
+      <div class="dpci-row"><span class="dpci">349-02-5320</span><span class="badge ref">D349</span></div>
+      <div class="material">Lace, Woven, 100% Recycled Polyester</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="dress" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1016007210" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_ffc0ead3-124b-41f3-8eda-027e53393996?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Cap Sleeve Mixed Color Midi A-Line Dress" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_af935d19-1505-4a01-9fa5-fb7c360081c6?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1016007210" target="_blank" rel="noopener">Women&#39;s Cap Sleeve Mixed Color Midi A-Line Dress</a>
+      <div class="price">$42.00</div>
+      <div class="dpci-row"><span class="dpci">349-02-5360</span><span class="badge ref">D349</span></div>
+      <div class="material">Woven, Knit, Satin, 93% Recycled Polyester, 7% Spandex</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="dress" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1016007235" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_d267874f-983c-4341-b90d-20d094eb90e3?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Cap Sleeve Tie-Front Detail Midi A-Line Dress" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_5ba36ea3-d951-4359-a0b7-faba52c852b0?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1016007235" target="_blank" rel="noopener">Women&#39;s Cap Sleeve Tie-Front Detail Midi A-Line Dress</a>
+      <div class="price">$42.00</div>
+      <div class="dpci-row"><span class="dpci">349-02-7793</span><span class="badge ref">D349</span></div>
+      <div class="material">Woven, 98% Recycled Polyester, 2% Spandex</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="dress" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a class="imgwrap" href="https://www.target.com/p/-/A-1016007301" target="_blank" rel="noopener"><img class="front" src="https://target.scene7.com/is/image/Target/GUEST_5c60ce6f-89d1-4768-974c-d4b4b7389653?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Bell Long Sleeve Asymmetrical Mini Dress" loading="lazy"><img class="back" src="https://target.scene7.com/is/image/Target/GUEST_db979a12-8703-4ac1-9680-e3cf78c9696d?wid=500&hei=500&fmt=jpeg&qlt=80" alt="" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1016007301" target="_blank" rel="noopener">Women&#39;s Bell Long Sleeve Asymmetrical Mini Dress</a>
+      <div class="price">$40.00</div>
+      <div class="dpci-row"><span class="dpci">349-02-8042</span><span class="badge ref">D349</span></div>
+      <div class="material">Woven, 100% Recycled Polyester</div>
+    </div>
+  </div>
+  <div class="card" data-new="1" data-section="dress" data-dept="349" data-cat="">
+    <span class="newribbon">NEW</span>
+    <a href="https://www.target.com/p/-/A-1015465555" target="_blank" rel="noopener"><img src="https://target.scene7.com/is/image/Target/GUEST_5fa727fe-d2a1-4fad-b93b-7769742be641?wid=500&hei=500&fmt=jpeg&qlt=80" alt="Women&#39;s Satin Midi Dress" loading="lazy"></a>
+    <div class="meta">
+      <a class="pname" href="https://www.target.com/p/-/A-1015465555" target="_blank" rel="noopener">Women&#39;s Satin Midi Dress</a>
+      <div class="price">$45.00</div>
+      <div class="dpci-row"><span class="dpci">349-02-9785</span><span class="badge ref">D349</span></div>
+      <div class="material">Satin, 98% Recycled Polyester, 2% Spandex</div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer>Sae-A Target11 &middot; D18 A New Day Research &middot; T.com 신상 페이지 기준 스냅샷 (2026-12-30)</footer>
+
+<script>
+var filterState = {
+  newOnly: true,
+  tops: { dept:'all', cat:'all' },
+  bottoms: { dept:'all', cat:'all' },
+  dress: { dept:'all', cat:'all' }
+};
+applyFilters();
+
+function filterCards(mode){
+  filterState.newOnly = (mode === 'new');
+  document.getElementById('filterAll').classList.toggle('active', mode==='all');
+  document.getElementById('filterNew').classList.toggle('active', mode==='new');
+  applyFilters();
+}
+
+function setDept(section, dept, btn){
+  filterState[section].dept = dept;
+  var bar = btn.closest('.grp');
+  bar.querySelectorAll('button').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  if (dept !== '018') {
+    filterState[section].cat = 'all';
+    var catBar = bar.parentElement.querySelectorAll('.grp')[1];
+    if (catBar) {
+      catBar.querySelectorAll('button').forEach(function(b){ b.classList.remove('active'); });
+      catBar.querySelector('button').classList.add('active');
+    }
+  }
+  applyFilters();
+}
+
+function setCat(section, cat, btn){
+  filterState[section].cat = cat;
+  var bar = btn.closest('.grp');
+  bar.querySelectorAll('button').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  if (cat !== 'all') {
+    filterState[section].dept = '018';
+    var deptBar = bar.parentElement.querySelectorAll('.grp')[0];
+    if (deptBar) {
+      deptBar.querySelectorAll('button').forEach(function(b){ b.classList.remove('active'); });
+      deptBar.querySelectorAll('button')[1].classList.add('active');
+    }
+  }
+  applyFilters();
+}
+
+function applyFilters(){
+  document.querySelectorAll('.card').forEach(function(c){
+    var sec = c.getAttribute('data-section');
+    var st = filterState[sec] || { dept:'all', cat:'all' };
+    var ok = true;
+    if (filterState.newOnly && c.getAttribute('data-new') !== '1') ok = false;
+    if (st.dept !== 'all' && c.getAttribute('data-dept') !== st.dept) ok = false;
+    if (st.cat !== 'all' && c.getAttribute('data-cat') !== st.cat) ok = false;
+    c.classList.toggle('is-hidden', !ok);
+  });
+  ['tops','bottoms','dress'].forEach(updateCounts);
+}
+
+function countCards(section, deptVal, catVal){
+  var cards = document.querySelectorAll('.card[data-section="'+section+'"]');
+  var n = 0;
+  cards.forEach(function(c){
+    if (filterState.newOnly && c.getAttribute('data-new') !== '1') return;
+    if (deptVal !== 'all' && c.getAttribute('data-dept') !== deptVal) return;
+    if (catVal !== 'all' && c.getAttribute('data-cat') !== catVal) return;
+    n++;
+  });
+  return n;
+}
+
+function updateCounts(section){
+  var sf = document.getElementById('subfilter-'+section);
+  if (!sf) return;
+  var grps = sf.querySelectorAll('.grp');
+  var st = filterState[section];
+  if (grps[0]) {
+    grps[0].querySelectorAll('button').forEach(function(b){
+      var v = b.getAttribute('data-val');
+      var label = b.getAttribute('data-label');
+      if (v === 'all') { b.textContent = label; return; }
+      b.textContent = label + ' (' + countCards(section, v, st.cat) + ')';
+    });
+  }
+  if (grps[1]) {
+    grps[1].querySelectorAll('button').forEach(function(b){
+      var v = b.getAttribute('data-val');
+      var label = b.getAttribute('data-label');
+      if (v === 'all') { b.textContent = label; return; }
+      b.textContent = label + ' (' + countCards(section, st.dept, v) + ')';
+    });
+  }
+}
+</script>
+
+</body>
+</html>
